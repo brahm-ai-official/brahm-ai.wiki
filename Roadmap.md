@@ -54,4 +54,4 @@ BRAHM-Ai is evolving step-by-step — blending spiritual guidance with technolog
 ---
 
 ⬅️ [← Back: Features](./Features)  
-➡️ [Next: Developer Guide →](./Prompt-Philosophy)
+➡️ [Next: Prompt Philosophy →](./Prompt-Philosophy)
