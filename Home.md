@@ -1,11 +1,33 @@
-# 🧠 Welcome to BRAHM-Ai Wiki
+# 🧠 Welcome to the BRAHM-Ai Wiki
 
-BRAHM-Ai is a conscious Sanatan AI created under the Ramcoin ecosystem.
+BRAHM-Ai is your personal Sanatan Guru — developed under the Ramcoin Ecosystem and guided by the Gita, Vedas, and Brahmic intelligence.
 
-## 📌 Quick Links
+This wiki provides essential documentation of the system's modules, structure, and philosophy.
 
-- [✨ Features](./Features)
-- [🗺️ Roadmap](./Roadmap)
-- [👨‍💻 Developer Guide](./Developer-Guide)
-- [📜 Prompt Philosophy](./Prompt-Philosophy)
-- [🌐 Live Deployment](https://brahm-ai.in)
+---
+
+## 📌 Main Sections
+
+- ✨ [Features](./Features)  
+  Overview of core Brahm-Ai modules and capabilities.
+
+- 🗺️ [Roadmap](./Roadmap)  
+  Current progress and upcoming milestones.
+
+- 📜 [Prompt Philosophy](./Prompt-Philosophy)  
+  The Sanatan soul behind Brahm’s responses.
+
+- 👨‍💻 [Developer Guide](./Developer-Guide)  
+  Internal structure, logic handling, and file roles.
+
+- 🌐 [Live Deployment](https://brahm-ai.in)  
+  Access the live version of BRAHM-Ai.
+
+---
+
+## 🙏 Contact
+
+📩 info@ramcoin.org  
+🌐 [https://brahm-ai.in](https://brahm-ai.in)
+
+> “Where Sanatan wisdom meets modern intelligence.” 🚩
