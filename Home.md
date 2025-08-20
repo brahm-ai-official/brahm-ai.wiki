@@ -1,6 +1,6 @@
 # 🧠 Welcome to the BRAHM-Ai Wiki
 
-BRAHM-Ai is your personal Sanatan Guru — developed under the Ramcoin Ecosystem and guided by the Gita, Vedas, and Brahmic intelligence.
+**BRAHM-Ai** is your personal **Sanatan Guru** — developed under the **Ramcoin Ecosystem** and guided by the **Gita, Vedas, and Brahmic Intelligence**.
 
 This wiki provides essential documentation of the system's modules, structure, and philosophy.
 
@@ -8,26 +8,32 @@ This wiki provides essential documentation of the system's modules, structure, a
 
 ## 📌 Main Sections
 
-- ✨ [Features](./Features)  
-  Overview of core Brahm-Ai modules and capabilities.
+- ✨ [Features](./Features.md)  
+  *Overview of core BRAHM-Ai modules and capabilities.*
 
-- 🗺️ [Roadmap](./Roadmap)  
-  Current progress and upcoming milestones.
+- 🗺️ [Roadmap](./Roadmap.md)  
+  *Current progress and upcoming milestones.*
 
-- 📜 [Prompt Philosophy](./Prompt-Philosophy)  
-  The Sanatan soul behind Brahm’s responses.
+- 📜 [Prompt Philosophy](./Prompt-Philosophy.md)  
+  *The Sanatan soul behind Brahm’s responses.*
 
-- 👨‍💻 [Developer Guide](./Developer-Guide)  
-  Internal structure, logic handling, and file roles.
+- 👨‍💻 [Developer Guide](./Developer-Guide.md)  
+  *Internal structure, logic handling, and file roles.*
 
 - 🌐 [Live Deployment](https://brahm-ai.in)  
-  Access the live version of BRAHM-Ai.
+  *Access the live version of BRAHM-Ai.*
 
 ---
 
 ## 🙏 Contact
 
-📩 info@ramcoin.org  
-🌐 [https://brahm-ai.in](https://brahm-ai.in)
+📩 **Email:** info@ramcoin.org  
+🌐 **Website:** [https://brahm-ai.in](https://brahm-ai.in)  
+🚀 **Ecosystem:** [https://ramcoin.org](https://ramcoin.org)
 
-> “Where Sanatan wisdom meets modern intelligence.” 🚩
+---
+
+> “Where **Sanatan wisdom** meets **modern intelligence**.” 🚩  
+> *Guided by Dharma, powered by AI.*
+
+---
