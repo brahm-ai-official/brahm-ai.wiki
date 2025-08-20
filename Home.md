@@ -28,8 +28,8 @@ This wiki provides essential documentation of the system's modules, structure, a
 ## 🙏 Contact
 
 📩 **Email:** info@ramcoin.org  
-🌐 **Website:** [https://brahm-ai.in](https://brahm-ai.in)  
-🚀 **Ecosystem:** [https://ramcoin.org](https://ramcoin.org)
+🌐 **Website:** [https://brahm-ai.in](https://www.brahm-ai.in/)  
+🚀 **Ecosystem:** [https://ramcoin.org](https://www.ramcoin.org/)
 
 ---
 
