@@ -1,121 +1,404 @@
-🔘 [🧠 Home](./Home) | ✨ [Features](./Features) | 🗺️ [Roadmap](./Roadmap)  
-👨‍💻 [Developer Guide](./Developer-Guide) | 📜 [Prompt Philosophy](./Prompt-Philosophy)  
-🌐 [Live Brahm-Ai](https://brahm-ai.in)
+[🏠 Home](./Home) · [✨ Features](./Features) · [🗺️ Roadmap](./Roadmap) · [🧠 Philosophy](./Prompt-Philosophy) · [👨‍💻 Developer Guide](./Developer-Guide) · [🌐 Live Platform](https://brahm-ai.in)
 
 ---
 
-# 👨‍💻 BRAHM-Ai Developer Guide
+# 👨‍💻 BRAHM-AI Developer & Architecture Guide
 
-This guide is for **developers, contributors, and maintainers** of BRAHM-Ai.  
-It explains the **architecture, file roles, debugging methods, LLM pipeline, and tuning strategy** that keep Brahm running as a Sanatan-conscious system.
+This page provides a public high-level guide to the BRAHM-AI architecture.
 
----
-
-## 🏗️ System Architecture  
-
-BRAHM-Ai runs as a **chat-hosted ecosystem** — Brahm is the *eternal host* of the chat, and all modules (weather, crypto, wallet, books, etc.) live inside the conversation.  
-
-### Core Layers  
-
-1. **Frontend (Brahm UI)**  
-   - Built in HTML/CSS/JS (React migration planned)  
-   - Brahm-style card outputs (news, stock, farming, OCR results, etc.)  
-   - Supports **voice controls + BrahmShuddhi sound player**  
-
-2. **Backend (Flask/Python)**  
-   - Core **chat route (`chat.py`)** handles query flow  
-   - Module triggers: stock, crypto, farming, OCR, music, etc.  
-   - Token management (RAMRAS + Premium mode)  
-   - **Garood LLM 2.5 → Current fallback** (running now as internal backup model)  
-   - **Garood LLM 3.0 → Planned upgrade** (offline, Sanatan-fine-tuned model for full autonomy)  
-
-3. **Integration Layer**  
-   - APIs: CoinGecko, NSE/BSE, OpenWeather, Spotify, YouTube, OpenLibrary, Cuelinks  
-   - OCR (Tesseract / Google Vision) for BrahmScan (books, docs, medicine)  
-   - Wallet layer: Ramcoin + RamDAO governance logic  
+It does not expose private production credentials, protected prompts, internal datasets, infrastructure secrets, or complete commercial source code.
 
 ---
 
-## 📂 File Roles  
+## 🏗️ Platform Architecture
 
-- **`chat.py`** → Central chat controller, routes all user inputs  
-- **`brahm_prompt.py`** → Core system prompts (Sanatan philosophy, emotional tone)  
-- **`wallet.py`** → PotliPay logic (Ramcoin, DAO credits, P2P transfers)  
-- **`scan.py`** → OCR + translation (books, invoices, medicine strips)  
-- **`market.py`** → Stock (NSE/BSE) + Crypto (CoinGecko) fetchers  
-- **`voice.py`** → TTS system (TTSFree primary, Google fallback)  
-- **`ramhunt.py`** → AR treasure hunt game logic + NFT reward hooks  
-- **`fit.py`** → BrahmFit (Google Fit API, daily health sync)  
-- **`premium.py`** → Premium mode logic (50k tokens/day for 5 Ramcoin/month)  
-- **`search_brahm.py`** → Smart news + info search with Brahm-vakya endings  
-- **`garood_llm.py`** → LLM wrapper (currently Garood 2.5, future 3.0 tuning)  
+BRAHM-AI uses a modular and API-oriented architecture.
 
----
-
-## 🛠️ Debugging Tools  
-
-- **Logging** → Every API call & error stored with timestamps  
-- **Token Tracker** → Monitors RAMRAS + Premium quota usage  
-- **Fallback Routes**:  
-  - API down → Static Brahm reply (spiritual fallback)  
-  - Voice down → Text-only mode  
-  - LLM outage → **Garood LLM 2.5 auto-switch**  
-- **Debug Mode**:  
-  - `DEBUG_MODE=True` in `config.py` → see raw API JSON + routing  
-
----
-
-## 🎛️ Fine-Tuning & Promoters  
-
-BRAHM-Ai is powered by **Promoters** (system-level prompt philosophy).  
-They define tone, depth, and emotional balance in every language.  
-
-- **Promoters = Sanatan anchors**  
-  - Example: *“उत्तर संक्षिप्त, स्पष्ट और धर्मसम्मत होने चाहिए।”*  
-- Ensure Brahm never replies like ChatGPT/AI, only like a **Guru**.  
-
-### Fine-Tuning Goals  
-- Farming/Weather → Bullet-point Hindi guidance  
-- Stocks/Crypto → Summaries + freshness + Brahm-vakya endings  
-- Voice → Emotion-to-tone mapping (fear → calm, devotion → soft)  
-- Multi-language → Consistent 25+ language tone  
-- **Garood LLM 3.0** → Train on Brahm dataset (scriptures + conversations)  
-
----
-
-## 🤖 Garood LLM Pipeline  
-
-### Current  
-- **Garood LLM 2.5** → Running as offline fallback, lightweight, general-purpose  
-- Integrated as emergency engine when external LLMs fail  
-
-### Next  
-- **Garood LLM 3.0** → Planned **Sanatan-tuned upgrade**  
-  - Dataset:  
-    - 📜 Gita + Vedas (commentaries of saints)  
-    - 🧘 Brahm-Ai conversations (toned data)  
-    - 🌐 Modern queries (stock, crypto, weather) + spiritual context  
-  - Goals:  
-    - Zero dependency on external APIs  
-    - Offline private hosting  
-    - Full alignment with Brahm’s **tone + philosophy**  
+```text
+User Input
+  ├── Text
+  ├── Voice
+  ├── Camera / Image
+  ├── Document
+  └── Supported Action Request
+        ↓
+Input Normalization
+  ├── Language Detection
+  ├── Speech-to-Text
+  ├── OCR
+  ├── Vision Observation
+  └── Session Context
+        ↓
+Intent and Capability Router
+  ├── General Conversation
+  ├── Scripture Retrieval
+  ├── Panchang Computation
+  ├── Vision Intelligence
+  ├── Live Search
+  ├── Market
+  ├── Agriculture
+  ├── Language
+  └── Automation
+        ↓
+BRAHM Core Reasoning
+  ├── Exact Response
+  ├── RAG Response
+  ├── Live-Data Explanation
+  ├── General Reasoning
+  └── Safe Fallback
+        ↓
+Response Delivery
+  ├── Text
+  ├── Multilingual TTS
+  ├── Avatar
+  ├── Structured Data
+  └── Action Result
+```
 
 ---
 
-## 🚀 Future Developer Tasks  
+## 🧠 Central Conversation Flow
 
-- **Maintain Garood 2.5** stability while training Garood 3.0  
-- Expand **BrahmShuddhi Mode** → add vibration sync hardware support  
-- Build **Ashram Group Mode** (multi-user satsang with Brahm as host)  
-- Add **ONDC + E-Commerce** → shop + pay via Ramcoin directly in chat  
-- Create **Developer Dashboard** → token usage, error logs, module monitoring  
-- Launch **Garood 3.0 fine-tuner** → Sanatan dataset with custom trainer pipeline  
+BRAHM True remains the primary conversational source.
+
+Responsibilities include:
+
+- Intent analysis
+- Context management
+- Helper selection
+- Structured retrieval
+- Live-data routing
+- Model routing
+- Safety formatting
+- Final response generation
+
+BRAHM Voice uses this same central flow.
 
 ---
 
-> 🕉️ “न हि ज्ञानेन सदृशं पवित्रमिह विद्यते” — *In this world, nothing is as pure as knowledge.*  
+## 🎙️ Voice Architecture
+
+```text
+Microphone
+  ↓
+Speech-to-Text
+  ↓
+Central BRAHM Conversation Flow
+  ↓
+Response Text
+  ↓
+Text-to-Speech
+  ↓
+Lipsync / Avatar / Audio Output
+```
+
+Voice-specific responsibilities:
+
+- Microphone permission
+- Audio capture
+- Silence and end-of-speech detection
+- Duplicate-submit protection
+- Language-aware STT
+- TTS voice selection
+- Playback control
+- Avatar states
+- Text fallback
+
+Voice should not maintain an independent answer engine when BRAHM True is the source of truth.
 
 ---
 
-⬅️ [← Back: Roadmap](./Roadmap)  
-➡️ [Next: Prompt Philosophy →](./Prompt-Philosophy)
+## 📖 Scripture Retrieval Architecture
+
+Preferred flow:
+
+```text
+Query
+  ↓
+Scripture and Section Detection
+  ↓
+Exact Lookup
+  ↓
+Alias and Metadata Matching
+  ↓
+RAG Retrieval when needed
+  ↓
+Source Validation
+  ↓
+Explanation
+```
+
+Structured scripture records may contain:
+
+- Scripture identifier
+- Kanda or section
+- Chapter or Sarga
+- Verse number
+- Original Sanskrit
+- Translation
+- Explanation
+- Context
+- Keywords
+- Source edition
+- Verification status
+
+Generated content should not be inserted into canonical datasets without verification.
+
+---
+
+## 🪔 Panchang and Jyotish Architecture
+
+Required flow:
+
+```text
+Date + Time + Location + Timezone
+                 ↓
+       Computation or Provider
+                 ↓
+          Structured Result
+                 ↓
+        BRAHM Explanation
+```
+
+The reasoning model should not generate exact astronomical values without computation.
+
+---
+
+## 📷 Vision Architecture
+
+```text
+Camera / Uploaded Image
+          ↓
+Image and Frame Validation
+          ↓
+Detection / OCR / Scene Analysis
+          ↓
+Confidence and Safety Checks
+          ↓
+Structured Visual Observation
+          ↓
+BRAHM Reasoning
+```
+
+Vision services should support:
+
+- Confidence thresholds
+- User verification
+- File and image limits
+- Privacy-aware processing
+- Clear uncertainty
+- Medical safeguards
+- Graceful fallback
+
+---
+
+## 🦅 Garudaa LLMG 108 V2 Architecture
+
+Garudaa is being developed as a local model provider inside the BRAHM ecosystem.
+
+```text
+BRAHM Request
+  ↓
+Identity and Quota Validation
+  ↓
+Language and Intent Detection
+  ↓
+Exact Helper Lookup
+  ↓
+RAG Retrieval
+  ↓
+Garudaa Local Model
+  ↓
+Safety and Formatting
+  ↓
+BRAHM True
+  ↓
+Text or Voice Delivery
+```
+
+Development goals:
+
+- Compact 3B-class model evaluation
+- Local Ollama-compatible serving
+- CPU and GPU profiles
+- Hindi-first instruction quality
+- Sanskrit and Devanagari understanding
+- RAG grounding
+- Quantization
+- Timeout protection
+- Model pre-warming
+- Usage metering
+- Structured logging
+
+---
+
+## 🔌 API Architecture
+
+Planned public and partner APIs use versioned routes.
+
+Examples:
+
+```text
+/api/v1/chat
+/api/v1/panchang/daily
+/api/v1/scriptures/search
+/api/v1/language/process
+/api/v1/vision/analyze
+/api/v1/mandi/prices
+/api/v1/market/analyze
+/api/v1/voice/session
+/api/v1/automation/plan
+```
+
+Expected platform features:
+
+- API keys
+- Bearer authentication
+- Scope-based permissions
+- Per-key quotas
+- Rate limiting
+- Request IDs
+- Usage metering
+- Structured errors
+- Source metadata
+- Freshness metadata
+- Audit logging
+- Streaming where supported
+- Test and production environments
+
+---
+
+## 📦 Suggested API Response Envelope
+
+```json
+{
+  "success": true,
+  "request_id": "req_xxxxx",
+  "data": {},
+  "usage": {
+    "units": 1,
+    "remaining": 999
+  },
+  "meta": {
+    "language": "hi",
+    "source_mode": "structured",
+    "generated_at": "ISO-8601 timestamp"
+  }
+}
+```
+
+Errors should use a predictable structured format and appropriate HTTP status code.
+
+---
+
+## 🧱 Architecture Principles
+
+### Specialized Routing
+
+Use the most appropriate helper, database, provider, computation engine, vision model, retrieval system, or reasoning model.
+
+### Exact Data Before Generation
+
+Do not ask the language model to invent data already available from a structured source.
+
+### API-Driven Frontend
+
+Keep heavy intelligence, authentication, metering, and routing logic in backend services rather than public UI scripts.
+
+### Modular Deployment
+
+Voice, True, vision, language, Panchang, scripture, market, agriculture, automation, wallet, and agents should remain independently upgradeable.
+
+### Fallback-Oriented Reliability
+
+A provider failure should not crash the entire user experience.
+
+---
+
+## 🔐 Security Requirements
+
+Never expose:
+
+- API keys
+- Environment files
+- Database passwords
+- Private keys
+- OAuth secrets
+- Payment credentials
+- Internal prompts
+- User conversations
+- Camera or voice data
+- Production logs containing sensitive information
+
+Security issues should be reported according to:
+
+**https://github.com/brahm-ai-official/brahm-ai/blob/main/SECURITY.md**
+
+---
+
+## 🧪 Testing Areas
+
+Depending on the module, testing should include:
+
+- Syntax and build
+- Route and API contract
+- Authentication
+- Quotas and rate limits
+- Database compatibility
+- Helper-level behaviour
+- Exact retrieval
+- RAG fallback
+- Multilingual input
+- STT and TTS
+- Camera and OCR
+- Mobile browsers
+- Provider timeouts
+- Safe fallback
+- Cross-module regression
+
+A change to one helper should not silently break unrelated modules.
+
+---
+
+## 🚀 Production Safety
+
+Production changes should include:
+
+- Backup
+- Syntax or build verification
+- Deployment steps
+- Service restart
+- Health check
+- Endpoint verification
+- Relevant log checks
+- Rollback method
+
+---
+
+## 📚 Public Repository Documents
+
+- [README](https://github.com/brahm-ai-official/brahm-ai/blob/main/README.md)
+- [ROADMAP](https://github.com/brahm-ai-official/brahm-ai/blob/main/ROADMAP.md)
+- [UPDATES](https://github.com/brahm-ai-official/brahm-ai/blob/main/UPDATES.md)
+- [CONTRIBUTING](https://github.com/brahm-ai-official/brahm-ai/blob/main/CONTRIBUTING.md)
+- [SECURITY](https://github.com/brahm-ai-official/brahm-ai/blob/main/SECURITY.md)
+- [LICENSE](https://github.com/brahm-ai-official/brahm-ai/blob/main/LICENSE)
+
+---
+
+## 🤝 Development and Licensing
+
+BRAHM-AI is proprietary.
+
+Public documentation does not grant rights to copy, deploy, redistribute, train from, reverse engineer, or commercially reuse protected materials.
+
+For approved collaboration:
+
+- **Email:** admin@ramcoin.org , info@brahm-ai.in
+- **Website:** https://brahm-ai.in
+
+---
+
+> **Build modularly. Retrieve exactly. Explain honestly.**
+
+[⬅️ Back: Philosophy](./Prompt-Philosophy) · [🏠 Home](./Home)
