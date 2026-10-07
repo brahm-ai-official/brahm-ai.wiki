@@ -8,8 +8,8 @@
 
 ## 🧠 Core Intelligence
 
-- [🧠 BRAHM True](Home#brahm-true)
-- [🎙️ BRAHM Voice](Home#brahm-voice)
+- [🧠 BRAHM True](brahm-true)
+- [🎙️ BRAHM Voice](brahm-voice)
 - [🕉️ BRAHM AI Acharya](BRAHM-AI-Acharya)
 - [🦅 Garudaa LLMG 108](Garudaa-LLMG-108)
 
